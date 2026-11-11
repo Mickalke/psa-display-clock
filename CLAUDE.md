@@ -69,6 +69,20 @@ Zmiany API sprawdzone ręcznie ze źródłami ESP32Async/ESPAsyncWebServer 3.12.
 
 Pierwsze zadanie: `pio run` i naprawa ewentualnych błędów kompilacji, z zachowaniem powyższych założeń.
 
+## Obudowa (Fusion, model parametryczny)
+
+Dwie części: dół `Obudowa_dol` i pokrywa `Obudowa_pokrywa`. Pliki STL: `Obudowa_dol.stl`, `Obudowa_pokrywa.stl`
+(folder „obudowa peugot” na pulpicie). Dół drukować otworem do góry, pokrywę lipem do góry, bez podpór.
+
+- Wymiary zewnętrzne: ok. 102,6 × 86,2 mm, wysokość dołu 40,4 mm + pokrywa 2,4 mm. Uszy montażowe z przodu i z tyłu (Ø4,5).
+- Układ (widok z góry): ESP32 lewy dolny róg, LM2596 lewy górny róg, KAmod pionowo po prawej (piny z Dupontami w dół, wtyczka śrubowa w górę przy wycięciu na przewody w ścianie +X).
+- Założenie: przewody Dupont zostają wpięte w piny ESP32 i KAmod, a przewody wkręcone w zaciski LM2596 i KAmod. Stąd wnętrze wysokie na 38 mm (`inner_h`) i wycięcia w ściankach gniazd pod zaciski.
+- ESP32 i KAmod siedzą w gniazdach (pierścień + podkładka), do podkładki taśma dwustronna piankowa. **Nie klej na gorąco** (mięknie w upale).
+- LM2596 przykręcony 4 śrubkami M3 × 6 (słupki z otworami pilotowymi Ø2,7), rozstaw środków otworów 60,1 × 29,1 mm (zmierzone suwmiarką).
+- Wymiary podzespołów (parametry użytkownika w Fusion, mm): ESP32 54,6 × 28; LM2596 66 × 36; KAmod 27 × 10,5 (z pinami do 16 mm, wtyczką do 22 mm, wysokość 11,1 mm).
+- Sterowanie: parametry użytkownika (`esp_l`, `lm_l`, `can_l`, `inner_h`, `wall`, `tol`, `fit`, `lm_hole_dx/dy` itd.), reszta przelicza się sama.
+- Plik Fusion nie jest w repo. Zapisuje go użytkownik sam.
+
 ## Jak działa kod (`PSAWifiDisplayControlMain.cpp`)
 
 - AP WiFi „PSA display AP” / hasło `99999999` (w `Config.h`), IP 192.168.1.1, DNS przekierowuje wszystko na `/index.html`.
@@ -92,9 +106,8 @@ Pierwsze zadanie: `pio run` i naprawa ewentualnych błędów kompilacji, z zacho
 1. Kompilacja i wgranie (`pio run -t upload`, `pio device monitor`).
 2. Test na biurku: zasilanie z USB, telefon łączy się z AP i otwiera stronę z przyciskami.
 3. Test w aucie na tymczasowych przewodach: ustawienie godziny i sprawdzenie, czy wszystko, co obsługuje Raise, dalej działa.
-4. Obudowa z drukarki 3D (**PETG albo ASA**, nie PLA, bo w aucie bywa ponad 60 °C).
-   Potrzebne wymiary: NodeMCU-32S, LM2596 z wyświetlaczem, KAmod 27×10,5 mm, oprawka bezpiecznika.
-   Trzeba też ustalić miejsce montażu (za radiem lub w schowku).
+4. Obudowa z drukarki 3D: **zaprojektowana w Fusion** (patrz sekcja Obudowa), do druku w **PETG albo ASA**, nie PLA, bo w aucie bywa ponad 60 °C.
+   Zostaje ustalić miejsce montażu (za radiem lub w schowku).
 5. Montaż na stałe: lutowanie i koszulki termokurczliwe zamiast jumperów.
 
 ## Pomysły na później (opcjonalne)
