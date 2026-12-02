@@ -1,6 +1,6 @@
-# CLAUDE.md — PSA display clock (Peugeot 207)
+# PSA display clock (Peugeot 207)
 
-Notatka przekazania projektu do nowej sesji Claude Code. Odpowiadaj po polsku, krótko i konkretnie.
+Notatki projektu. Odpowiadaj po polsku, krótko i konkretnie.
 
 ## Cel
 
