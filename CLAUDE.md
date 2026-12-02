@@ -64,10 +64,10 @@ Przy wgrywaniu przez USB odłącz 5 V z przetwornicy.
 
 ## Stan
 
-**Projekt nie był jeszcze kompilowany.** Poprzednia sesja nie miała dostępu do rejestru PlatformIO.
-Zmiany API sprawdzone ręcznie ze źródłami ESP32Async/ESPAsyncWebServer 3.12.1.
+**Projekt kompiluje się bez błędów** (`pio run`, PlatformIO Core 6.2, `espressif32@6.9.0`).
+Zużycie: RAM 13,8% (45 KB), Flash 62,6% (821 KB). Nie był jeszcze wgrywany na płytkę.
 
-Pierwsze zadanie: `pio run` i naprawa ewentualnych błędów kompilacji, z zachowaniem powyższych założeń.
+Następny krok: wgranie (`pio run -t upload`) i test na biurku.
 
 Montaż, schemat końcowy i kolejność prac: `docs/MONTAZ.md`, `docs/schemat_koncowy.png`.
 
@@ -105,7 +105,7 @@ Dwie części: dół `Obudowa_dol` i pokrywa `Obudowa_pokrywa`. Pliki STL: `Obud
 
 ## Plan
 
-1. Kompilacja i wgranie (`pio run -t upload`, `pio device monitor`).
+1. Wgranie (`pio run -t upload`, `pio device monitor`). Kompilacja przechodzi.
 2. Test na biurku: zasilanie z USB, telefon łączy się z AP i otwiera stronę z przyciskami.
 3. Test w aucie na tymczasowych przewodach: ustawienie godziny i sprawdzenie, czy wszystko, co obsługuje Raise, dalej działa.
 4. Obudowa z drukarki 3D: **zaprojektowana w Fusion** (patrz sekcja Obudowa), do druku w **PETG albo ASA**, nie PLA, bo w aucie bywa ponad 60 °C.
