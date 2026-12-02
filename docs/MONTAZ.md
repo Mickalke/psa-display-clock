@@ -21,6 +21,16 @@ Terminator 120 Ω na KAmod zostaje wyłączony. CAN odgałęziaj na parze do dek
 Piny quadlock Part A wg pinouts.ru (niepotwierdzone, zweryfikuj multimetrem): CAN-H = A10, CAN-L = A13, masa = A16.
 Kolory przewodów i pinu ACC strona nie podaje. ACC ma mieć 12 V tylko przy włączonym zapłonie (Raise może go trzymać do ok. 30 min po wyłączeniu).
 
+### Wpięcie w CAN
+
+1. Znajdź skręconą parę idącą do wtyczki dekodera Raise (na wiązce Raise często opisana CAN-H / CAN-L). Jeśli brak opisu, użyj pinów quadlocka podanych wyżej.
+2. Sprawdź multimetrem:
+   - zapłon włączony, względem masy: CAN-H ok. 2,5–3,5 V, CAN-L ok. 1,5–2,5 V;
+   - auto wyłączone, akumulator odpięty: między H a L ok. 60 Ω (szyna ma terminację, więc terminator na KAmod wyłączony).
+3. Odgałęzienie lutem + koszulka termokurczliwa, bez długiego zdejmowania izolacji. Bez szybkozłączek typu „scotchlock”.
+4. Masa KAmod i ESP32 wspólna z masą auta (A16 lub masa w wiązce Raise).
+5. Pierwszy test na tymczasowych przewodach, `TEST_MODE` wyłączony. Sprawdź, czy dalej działają przyciski przy kierownicy i komunikaty na wyświetlaczu (możliwy konflikt z Raise na 0x3E5).
+
 ## Kolejność
 
 1. LM2596 poza autem: 12 V na wejście, bez obciążenia, ustaw 5,0 V na wyjściu (multimetr), odłącz.
