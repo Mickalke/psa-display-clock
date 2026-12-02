@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900" width="1100" height="900" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1100" height="900" fill="#fafaf7"/>
+<text x="30" y="46" font-size="26" font-weight="700" fill="#1a1a1a">Schemat końcowy: ESP32 + KAmod CAN + LM2596 (Peugeot 207)</text>
+<rect x="30" y="110" width="200" height="520" rx="10" fill="#f1efe8" stroke="#333" stroke-width="2"/>
+<text x="130.0" y="136" font-size="17" font-weight="700" text-anchor="middle" fill="#111">AUTO</text>
+<text x="130.0" y="155" font-size="12" text-anchor="middle" fill="#666">wiązka radia przy Raise</text>
+<text x="125" y="214" font-size="14" fill="#d62828" text-anchor="middle" font-weight="700">ACC +12 V</text>
+<text x="125" y="232" font-size="12" fill="#666" text-anchor="middle" font-weight="400">czerwony z Raise</text>
+<text x="125" y="248" font-size="12" fill="#666" text-anchor="middle" font-weight="400">(12 V tylko przy zapłonie)</text>
+<text x="125" y="456" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">GND (masa)</text>
+<text x="125" y="474" font-size="12" fill="#666" text-anchor="middle" font-weight="400">czarny z Raise (quadlock A16)</text>
+<text x="125" y="530" font-size="14" fill="#8a6400" text-anchor="middle" font-weight="700">CAN-H (quadlock A10)</text>
+<text x="125" y="574" font-size="14" fill="#8a6400" text-anchor="middle" font-weight="700">CAN-L (quadlock A13)</text>
+<text x="125" y="602" font-size="12" fill="#666" text-anchor="middle" font-weight="400">odgałęzienie na parze do Raise</text>
+<text x="125" y="618" font-size="12" fill="#666" text-anchor="middle" font-weight="400">(nie przecinać przewodów)</text>
+<rect x="340" y="110" width="160" height="200" rx="10" fill="#ffffff" stroke="#333" stroke-width="2"/>
+<text x="420.0" y="136" font-size="17" font-weight="700" text-anchor="middle" fill="#111">LM2596</text>
+<text x="420.0" y="155" font-size="12" text-anchor="middle" fill="#666">ustaw 5,0 V przed ESP32</text>
+<rect x="620" y="110" width="160" height="300" rx="10" fill="#ffffff" stroke="#333" stroke-width="2"/>
+<text x="700.0" y="136" font-size="17" font-weight="700" text-anchor="middle" fill="#111">NodeMCU-32S</text>
+<text x="700.0" y="155" font-size="12" text-anchor="middle" fill="#666">ESP32, logika 3,3 V</text>
+<rect x="900" y="110" width="170" height="300" rx="10" fill="#ffffff" stroke="#333" stroke-width="2"/>
+<text x="985.0" y="136" font-size="17" font-weight="700" text-anchor="middle" fill="#111">KAmod CAN</text>
+<text x="985.0" y="155" font-size="12" text-anchor="middle" fill="#666">SN65HVD230, 3,3 V</text>
+<path d="M230,180 L266,180" fill="none" stroke="#d62828" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M334,180 L340,180" fill="none" stroke="#d62828" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="266" y="168" width="68" height="24" rx="4" fill="#fff" stroke="#d62828" stroke-width="2.5"/>
+<text x="300" y="185" font-size="13" fill="#d62828" text-anchor="middle" font-weight="700">2 A</text>
+<circle cx="230" cy="180" r="5" fill="#d62828" stroke="#fff" stroke-width="1.5"/>
+<circle cx="340" cy="180" r="5" fill="#d62828" stroke="#fff" stroke-width="1.5"/>
+<text x="300" y="158" font-size="12" fill="#666" text-anchor="middle" font-weight="400">bezpiecznik</text>
+<text x="285" y="214" font-size="11" fill="#d62828" text-anchor="middle" font-weight="700">FLRY-B 0,75</text>
+<text x="285" y="228" font-size="11" fill="#d62828" text-anchor="middle" font-weight="700">czerwony</text>
+<text x="352" y="172" font-size="12" fill="#555" text-anchor="start" font-weight="700">IN+</text>
+<path d="M500,180 L620,180" fill="none" stroke="#e8731a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="500" cy="180" r="5" fill="#e8731a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="620" cy="180" r="5" fill="#e8731a" stroke="#fff" stroke-width="1.5"/>
+<text x="488" y="172" font-size="12" fill="#555" text-anchor="end" font-weight="700">OUT+</text>
+<text x="632" y="172" font-size="12" fill="#555" text-anchor="start" font-weight="700">5V (VIN)</text>
+<text x="560" y="166" font-size="13" fill="#e8731a" text-anchor="middle" font-weight="700">5,0 V (jumper)</text>
+<path d="M230,470 L930,470" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M420,470 L420,310" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="420" cy="310" r="5" fill="#1a1a1a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="420" cy="470" r="5" fill="#1a1a1a" stroke="#fff" stroke-width="1.5"/>
+<path d="M700,470 L700,410" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="410" r="5" fill="#1a1a1a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="700" cy="470" r="5" fill="#1a1a1a" stroke="#fff" stroke-width="1.5"/>
+<path d="M930,470 L930,410" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="930" cy="410" r="5" fill="#1a1a1a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="930" cy="470" r="5" fill="#1a1a1a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="230" cy="470" r="5" fill="#1a1a1a" stroke="#fff" stroke-width="1.5"/>
+<text x="432" y="334" font-size="12" fill="#555" text-anchor="start" font-weight="700">GND (IN− = OUT−)</text>
+<text x="712" y="432" font-size="12" fill="#555" text-anchor="start" font-weight="700">GND</text>
+<text x="930" y="396" font-size="11" fill="#555" text-anchor="middle" font-weight="700">GND</text>
+<text x="600" y="488" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="700">wspólna masa (jumpery)</text>
+<text x="240" y="462" font-size="11" fill="#1a1a1a" text-anchor="start" font-weight="700">FLRY-B 0,75 czarny</text>
+<path d="M780,200 L900,200" fill="none" stroke="#1d6fd8" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="780" cy="200" r="5" fill="#1d6fd8" stroke="#fff" stroke-width="1.5"/>
+<circle cx="900" cy="200" r="5" fill="#1d6fd8" stroke="#fff" stroke-width="1.5"/>
+<text x="770" y="192" font-size="12" fill="#555" text-anchor="end" font-weight="700">3V3</text>
+<text x="910" y="192" font-size="12" fill="#555" text-anchor="start" font-weight="700">VCC</text>
+<text x="840" y="192" font-size="12" fill="#1d6fd8" text-anchor="middle" font-weight="700">3,3 V (jumper)</text>
+<path d="M780,250 L900,250" fill="none" stroke="#7b3fbf" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="780" cy="250" r="5" fill="#7b3fbf" stroke="#fff" stroke-width="1.5"/>
+<circle cx="900" cy="250" r="5" fill="#7b3fbf" stroke="#fff" stroke-width="1.5"/>
+<text x="770" y="242" font-size="12" fill="#555" text-anchor="end" font-weight="700">GPIO15</text>
+<text x="910" y="242" font-size="12" fill="#555" text-anchor="start" font-weight="700">TX</text>
+<text x="840" y="242" font-size="12" fill="#7b3fbf" text-anchor="middle" font-weight="700">sygnał TX (jumper)</text>
+<path d="M780,300 L900,300" fill="none" stroke="#1a9e8e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="780" cy="300" r="5" fill="#1a9e8e" stroke="#fff" stroke-width="1.5"/>
+<circle cx="900" cy="300" r="5" fill="#1a9e8e" stroke="#fff" stroke-width="1.5"/>
+<text x="770" y="292" font-size="12" fill="#555" text-anchor="end" font-weight="700">GPIO18</text>
+<text x="910" y="292" font-size="12" fill="#555" text-anchor="start" font-weight="700">RX</text>
+<text x="840" y="292" font-size="12" fill="#1a9e8e" text-anchor="middle" font-weight="700">sygnał RX (jumper)</text>
+<path d="M985,410 L985,540 L230,540" fill="none" stroke="#c9971c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M985,410 L985,540 L230,540" fill="none" stroke="#fafaf7" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 7"/>
+<circle cx="985" cy="410" r="5" fill="#c9971c" stroke="#fff" stroke-width="1.5"/>
+<circle cx="230" cy="540" r="5" fill="#c9971c" stroke="#fff" stroke-width="1.5"/>
+<text x="975" y="400" font-size="1" fill="#333" text-anchor="start" font-weight="400"></text>
+<path d="M1040,410 L1040,580 L230,580" fill="none" stroke="#c9971c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1040,410 L1040,580 L230,580" fill="none" stroke="#fafaf7" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 7"/>
+<circle cx="1040" cy="410" r="5" fill="#c9971c" stroke="#fff" stroke-width="1.5"/>
+<circle cx="230" cy="580" r="5" fill="#c9971c" stroke="#fff" stroke-width="1.5"/>
+<text x="1030" y="400" font-size="1" fill="#333" text-anchor="start" font-weight="400"></text>
+<text x="985" y="396" font-size="11" fill="#555" text-anchor="middle" font-weight="700">CANH</text>
+<text x="1040" y="396" font-size="11" fill="#555" text-anchor="middle" font-weight="700">CANL</text>
+<text x="620" y="528" font-size="13" fill="#8a6400" text-anchor="middle" font-weight="700">skręcona para CAN (≤ 30 cm)</text>
+<text x="620" y="606" font-size="13" fill="#8a6400" text-anchor="middle" font-weight="700">terminator 120 Ω na KAmod: WYŁĄCZONY</text>
+<circle cx="230" cy="180" r="11" fill="none" stroke="#d62828" stroke-width="2.5"/>
+<circle cx="230" cy="470" r="11" fill="none" stroke="#d62828" stroke-width="2.5"/>
+<circle cx="230" cy="540" r="11" fill="none" stroke="#d62828" stroke-width="2.5"/>
+<circle cx="230" cy="580" r="11" fill="none" stroke="#d62828" stroke-width="2.5"/>
+<rect x="30" y="660" width="1040" height="222" rx="8" fill="#fff" stroke="#ccc"/>
+<text x="48" y="686" font-size="13" fill="#d62828" text-anchor="start" font-weight="700">Czerwone kółko = punkt lutowania odgałęzienia na przewodzie z Raise (podwójna koszulka z klejem).</text>
+<text x="48" y="712" font-size="13" fill="#333" text-anchor="start" font-weight="700">KOLEJNOŚĆ:</text>
+<text x="48" y="733" font-size="13" fill="#333" text-anchor="start" font-weight="400">1. LM2596 poza autem: 12 V na wejście, bez obciążenia, pokrętłem ustaw 5,0 V na wyjściu (multimetr), odłącz.</text>
+<text x="48" y="754" font-size="13" fill="#333" text-anchor="start" font-weight="400">2. Zapłon wyłączony. Zlutuj ACC (przez oprawkę bezpiecznika) i masę, bezpiecznika jeszcze NIE wkładaj.</text>
+<text x="48" y="775" font-size="13" fill="#333" text-anchor="start" font-weight="400">3. Zlutuj skręconą parę CAN-H / CAN-L. Zmierz multimetrem, że ACC ma 12 V tylko przy zapłonie, a masa ma ciągłość do karoserii.</text>
+<text x="48" y="796" font-size="13" fill="#333" text-anchor="start" font-weight="400">4. Zmontuj w obudowie wszystko po stronie 5 V i 3,3 V (jumpery wg schematu), TX = GPIO15, RX = GPIO18.</text>
+<text x="48" y="817" font-size="13" fill="#333" text-anchor="start" font-weight="400">5. Dopiero teraz włóż bezpiecznik 2 A i włącz zapłon. ESP32 uruchamia sieć WiFi „PSA display AP”.</text>
+<text x="48" y="838" font-size="13" fill="#333" text-anchor="start" font-weight="400">Gdy nic nie działa: zamień CANH z CANL, potem TX z RX. Przy wgrywaniu przez USB odłącz 5 V z przetwornicy.</text>
+<text x="48" y="859" font-size="13" fill="#333" text-anchor="start" font-weight="400">Nie podłączaj niczego do pinów SD0–SD3, CMD, CLK (to flash ESP32). Numery pinów A10, A13, A16 wg pinouts.ru, zweryfikuj w aucie.</text>
+</svg>

@@ -69,10 +69,12 @@ Zmiany API sprawdzone ręcznie ze źródłami ESP32Async/ESPAsyncWebServer 3.12.
 
 Pierwsze zadanie: `pio run` i naprawa ewentualnych błędów kompilacji, z zachowaniem powyższych założeń.
 
+Montaż, schemat końcowy i kolejność prac: `docs/MONTAZ.md`, `docs/schemat_koncowy.png`.
+
 ## Obudowa (Fusion, model parametryczny)
 
 Dwie części: dół `Obudowa_dol` i pokrywa `Obudowa_pokrywa`. Pliki STL: `Obudowa_dol.stl`, `Obudowa_pokrywa.stl`
-(folder „obudowa peugot” na pulpicie). Dół drukować otworem do góry, pokrywę lipem do góry, bez podpór.
+(w repo: `hardware/enclosure/`). Dół drukować otworem do góry, pokrywę lipem do góry, bez podpór.
 
 - Wymiary zewnętrzne: ok. 102,6 × 86,2 mm, wysokość dołu 40,4 mm + pokrywa 2,4 mm. Uszy montażowe z przodu i z tyłu (Ø4,5).
 - Układ (widok z góry): ESP32 lewy dolny róg, LM2596 lewy górny róg, KAmod pionowo po prawej (piny z Dupontami w dół, wtyczka śrubowa w górę przy wycięciu na przewody w ścianie +X).
