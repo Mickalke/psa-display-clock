@@ -36,11 +36,20 @@ CanMessageSenderEsp32Idf::CanMessageSenderEsp32Idf(uint8_t rxPin, uint8_t txPin,
     _serialPort = serialPort;
     _enableThrottling = enableThrottling;
     _prevCanId = 0;
+    _prevCanIdTime = 0;
+    _lastRecoveryAttemptMs = 0;
+    _recoveryCount = 0;
+    _recoveryInProgress = false;
 
     // TWAI = current name of the ESP32 CAN controller driver (driver/can.h was removed in ESP-IDF 5)
-    twai_general_config_t g_config = TWAI_GENERAL_CONFIG_DEFAULT((gpio_num_t)txPin, (gpio_num_t)rxPin, TWAI_MODE_NORMAL);
-    g_config.tx_queue_len = 10;
-    g_config.rx_queue_len = 10;
+#ifdef BENCH_SELFTEST
+    twai_mode_t twaiMode = TWAI_MODE_NO_ACK;
+#else
+    twai_mode_t twaiMode = TWAI_MODE_NORMAL;
+#endif
+    twai_general_config_t g_config = TWAI_GENERAL_CONFIG_DEFAULT((gpio_num_t)txPin, (gpio_num_t)rxPin, twaiMode);
+    g_config.tx_queue_len = 24;
+    g_config.rx_queue_len = 32;
     g_config.alerts_enabled = TWAI_ALERT_NONE;
     g_config.intr_flags = ESP_INTR_FLAG_LEVEL1;
 
@@ -72,7 +81,11 @@ uint8_t CanMessageSenderEsp32Idf::SendMessage(uint16_t canId, uint8_t ext, uint8
 
     twai_message_t message = {};
     message.identifier = canId;
+#ifdef BENCH_SELFTEST
+    message.flags = TWAI_MSG_FLAG_SELF;
+#else
     message.flags = TWAI_MSG_FLAG_NONE;
+#endif
     message.data_length_code = sizeOfByteArray;
     for (int i = 0; i < sizeOfByteArray; i++) {
         message.data[i] = byteArray[i];
@@ -98,17 +111,65 @@ uint8_t CanMessageSenderEsp32Idf::SendMessage(uint16_t canId, uint8_t ext, uint8
 
     if (xSemaphoreTake(canSemaphore, portMAX_DELAY) == pdTRUE)
     {
-        if (twai_transmit(&message, pdMS_TO_TICKS(10)) == ESP_OK) {
-            //_serialPort->println("Message queued for transmission");
-            result = 0;
-        } else {
-            //_serialPort->println("Failed to queue message for transmission");
-            //return -1;
-            result = -1;
+        twai_status_info_t status = {};
+        if (twai_get_status_info(&status) == ESP_OK && status.state == TWAI_STATE_RUNNING)
+        {
+            if (twai_transmit(&message, pdMS_TO_TICKS(10)) == ESP_OK)
+            {
+                result = 0;
+            }
         }
         xSemaphoreGive(canSemaphore);
     }
     return result;
+}
+
+bool CanMessageSenderEsp32Idf::CheckAndRecover()
+{
+    bool recoveredNow = false;
+    unsigned long nowMs = millis();
+
+    if (xSemaphoreTake(canSemaphore, pdMS_TO_TICKS(20)) == pdTRUE)
+    {
+        twai_status_info_t status = {};
+        if (twai_get_status_info(&status) == ESP_OK)
+        {
+            if (status.state == TWAI_STATE_BUS_OFF)
+            {
+                if (nowMs - _lastRecoveryAttemptMs >= 800)
+                {
+                    _lastRecoveryAttemptMs = nowMs;
+                    twai_clear_transmit_queue();
+                    if (twai_initiate_recovery() == ESP_OK)
+                    {
+                        _recoveryInProgress = true;
+                        _serialPort->println("TWAI BUS_OFF detected: initiating recovery");
+                    }
+                }
+            }
+            else if (status.state == TWAI_STATE_STOPPED)
+            {
+                if (_recoveryInProgress || (nowMs - _lastRecoveryAttemptMs >= 800))
+                {
+                    _lastRecoveryAttemptMs = nowMs;
+                    if (twai_start() == ESP_OK)
+                    {
+                        _recoveryInProgress = false;
+                        _recoveryCount++;
+                        recoveredNow = true;
+                        _serialPort->println("TWAI recovered and restarted (RUNNING)");
+                    }
+                }
+            }
+            else if (status.state == TWAI_STATE_RUNNING)
+            {
+                _recoveryInProgress = false;
+            }
+        }
+        xSemaphoreGive(canSemaphore);
+    }
+
+    return recoveredNow;
 }
 
 void CanMessageSenderEsp32Idf::ReadMessage(uint16_t *canId, uint8_t *len, uint8_t *buf)

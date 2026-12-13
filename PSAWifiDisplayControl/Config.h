@@ -15,6 +15,9 @@
     #define WIFI_PASSWORD "your_password"
 #endif
 
+// BLE device name (works simultaneously with 5 GHz Wireless CarPlay)
+#define BLE_DEVICE_NAME "Peugeot 207 CAN"
+
 #define SERIAL_BAUD 115200
 
 // Test should be only used outside of the car

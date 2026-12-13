@@ -18,7 +18,8 @@ const int CONST_ESC_BUTTON  = 113; //q
 const int CONST_OK_BUTTON   = 101; //e
 const int CONST_MENU_BUTTON = 109; //m
 const int CONST_MODE_BUTTON = 110; //n
-const int CONST_TRIP_BUTTON = 108; //n
+const int CONST_TRIP_BUTTON = 108; //l
+const int CONST_DARK_BUTTON = 107; //k
 
 /*
 http://www.avrfreaks.net/comment/748331#comment-748331
@@ -147,6 +148,10 @@ public:
                 generator.packet.data.ModeField.trip = 1;
                 break;
             }
+            case CONST_DARK_BUTTON: {
+                generator.packet.data.EscOkField.dark = 1;
+                break;
+            }
             default: {
                 break;
             }
@@ -154,6 +159,12 @@ public:
 
         unsigned char *serializedPacket = generator.GetSerializedPacket();
         canMessageSender->SendMessage(CAN_ID_MENU_BUTTONS, 0, 6, serializedPacket);
+    }
+
+    uint8_t SendIdleCode()
+    {
+        uint8_t buttonData[6] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+        return canMessageSender->SendMessage(CAN_ID_MENU_BUTTONS, 0, 6, buttonData);
     }
 
 };

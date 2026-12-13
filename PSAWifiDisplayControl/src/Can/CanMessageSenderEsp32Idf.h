@@ -15,6 +15,10 @@ private:
     unsigned long _prevCanIdTime;
     bool _enableThrottling;
 
+    unsigned long _lastRecoveryAttemptMs;
+    volatile uint32_t _recoveryCount;
+    bool _recoveryInProgress;
+
     SemaphoreHandle_t canSemaphore;
 
     AbsSer *_serialPort;
@@ -29,6 +33,10 @@ public:
     uint8_t SendMessage(uint16_t canId, uint8_t ext, uint8_t sizeOfByteArray, uint8_t *byteArray) override;
 
     virtual void ReadMessage(uint16_t *canId, uint8_t *len, uint8_t *buf) override;
+
+    bool CheckAndRecover() override;
+
+    uint32_t GetRecoveryCount() const override { return _recoveryCount; }
 };
 
 #endif
